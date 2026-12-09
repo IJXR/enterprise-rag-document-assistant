@@ -1,5 +1,6 @@
 """Local, extractive RAG retrieval starter; no generative model is called."""
 from pathlib import Path
+import re
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from sklearn.feature_extraction.text import TfidfVectorizer
