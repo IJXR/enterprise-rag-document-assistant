@@ -10,8 +10,8 @@ DOCS = Path(__file__).parent / "docs"
 def load_chunks():
     chunks = []
     for path in sorted(DOCS.glob("*.md")):
-        text = path.read_text(encoding="utf-8")
-        for block in text.split("\n\n"):
+        text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+        for block in re.split(r"\n\s*\n", text):
             block = block.strip()
             if len(block) > 20 and not block.startswith("#"):
                 chunks.append({"source": path.name, "text": block})
