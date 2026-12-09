@@ -12,7 +12,7 @@ def load_chunks():
     for path in sorted(DOCS.glob("*.md")):
         text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
         for block in re.split(r"\n\s*\n", text):
-            block = re.sub(r"(?m)^#+\\s.*$", "", block).strip()
+            block = re.sub(r"(?m)^#+\s.*$", "", block).strip()
             if len(block) > 20:
                 chunks.append({"source": path.name, "text": block})
     return chunks
